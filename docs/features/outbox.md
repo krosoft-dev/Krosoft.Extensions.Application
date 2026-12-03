@@ -33,7 +33,7 @@ La clé (`"connecteur.erreur"`) est stockée dans la colonne `type`. Par défaut
 ## Écriture
 
 ```csharp
-// Avec la transaction métier : la ligne est ajoutée au DbContext du scope (celui de IUnitOfWork) et commitée par son SaveChanges.
+// Avec la transaction métier : la ligne est ajoutée au TContext du scope (celui de IUnitOfWork) et commitée par son SaveChanges.
 outboxWriter.Enqueue(new StatutMessage(factureId, "Envoyée"));
 await unitOfWork.SaveChangesAsync(cancellationToken);
 

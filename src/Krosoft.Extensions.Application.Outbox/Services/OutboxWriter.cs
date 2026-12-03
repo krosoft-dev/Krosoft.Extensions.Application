@@ -8,10 +8,10 @@ using Microsoft.Extensions.DependencyInjection;
 namespace Krosoft.Extensions.Application.Outbox.Services;
 
 /// <summary>
-/// Implémentation de <see cref="IOutboxWriter" /> : <see cref="Enqueue{TMessage}" /> écrit dans le <see cref="DbContext" /> du scope
-/// (celui de <c>IUnitOfWork</c> et des repositories Krosoft), à défaut dans <typeparamref name="TContext" />.
+/// Implémentation de <see cref="IOutboxWriter" /> : <see cref="Enqueue{TMessage}" /> écrit dans le <typeparamref name="TContext" /> du scope,
+/// la même instance que celle de <c>IUnitOfWork</c> et des repositories Krosoft.
 /// </summary>
-internal sealed class OutboxWriter<TContext>(IServiceProvider serviceProvider,
+internal sealed class OutboxWriter<TContext>(TContext context,
                                              IServiceScopeFactory serviceScopeFactory,
                                              OutboxTypeRegistry registry,
                                              OutboxOptions options,
@@ -20,7 +20,6 @@ internal sealed class OutboxWriter<TContext>(IServiceProvider serviceProvider,
 {
     public Guid Enqueue<TMessage>(TMessage message) where TMessage : notnull
     {
-        var context = serviceProvider.GetService<DbContext>() ?? serviceProvider.GetRequiredService<TContext>();
         var entity = Create(message);
         context.Set<OutboxMessage>().Add(entity);
         return entity.Id;

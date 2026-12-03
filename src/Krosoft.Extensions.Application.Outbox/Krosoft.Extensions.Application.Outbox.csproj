@@ -12,6 +12,6 @@
 		<PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="11.0.0" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageReference Include="Krosoft.Extensions.Data.EntityFramework" Version="2026.12.3.14610" />
+		<PackageReference Include="Krosoft.Extensions.Data.EntityFramework" Version="2026.12.3.14634" />
 	</ItemGroup>
 </Project>
