@@ -1,8 +1,10 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/Krosoft.Extensions.Application.Cache.Distributed.Redis/Krosoft.Extensions.Application.Cache.Distributed.Redis.csproj" />
+    <Project Path="src/Krosoft.Extensions.Application.Outbox/Krosoft.Extensions.Application.Outbox.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Krosoft.Extensions.Application.Cache.Distributed.Redis.Tests/Krosoft.Extensions.Application.Cache.Distributed.Redis.Tests.csproj" />
+    <Project Path="tests/Krosoft.Extensions.Application.Outbox.Tests/Krosoft.Extensions.Application.Outbox.Tests.csproj" />
   </Folder>
 </Solution>

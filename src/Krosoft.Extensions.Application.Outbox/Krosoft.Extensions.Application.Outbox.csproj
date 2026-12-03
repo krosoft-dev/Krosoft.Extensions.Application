@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<PackageTags>Krosoft Extension Application Outbox Transactional Messaging</PackageTags>
+		<Description>Package pour mettre en place une outbox transactionnelle en base de données avec Entity Framework.</Description>
+	</PropertyGroup>
+	<ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
+		<PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.15" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.15" />
+	</ItemGroup>
+	<ItemGroup Condition="'$(TargetFramework)' == 'net11.0'">
+		<PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="11.0.0" />
+		<PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="11.0.0" />
+	</ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Krosoft.Extensions.Data.EntityFramework" Version="2026.12.3.14610" />
+	</ItemGroup>
+</Project>
