@@ -40,5 +40,7 @@ public sealed class OutboxMessageConfiguration(string? payloadColumnType) : IEnt
         builder.Property(m => m.SentAt).HasColumnName("sent_at");
 
         builder.HasIndex(m => new { m.State, m.NextAttemptAt }).HasDatabaseName("ix_outbox_messages_state_next_attempt_at");
+        builder.HasIndex(m => new { m.State, m.SentAt }).HasDatabaseName("ix_outbox_messages_state_sent_at");
+        builder.HasIndex(m => new { m.State, m.CreatedAt }).HasDatabaseName("ix_outbox_messages_state_created_at");
     }
 }

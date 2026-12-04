@@ -5,7 +5,9 @@ using Krosoft.Extensions.Application.Outbox.Services;
 using Krosoft.Extensions.Application.Outbox.Tests.Core;
 using Krosoft.Extensions.Core.Models.Exceptions;
 using Krosoft.Extensions.Testing;
+using Krosoft.Extensions.Data.EntityFramework.InMemory.Extensions;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 
 namespace Krosoft.Extensions.Application.Outbox.Tests.Extensions;
 
@@ -39,6 +41,36 @@ public class ServiceCollectionExtensionsTests : BaseTest
 
         Check.ThatCode(() => services.AddOutbox<TestOutboxContext>(o => o.BatchSize = 0))
              .Throws<KrosoftTechnicalException>();
+    }
+
+    [TestMethod]
+    public void AddOutboxAdmin_ResoutIOutboxAdminSansHostedService()
+    {
+        var services = new ServiceCollection();
+        services.AddDbContextInMemory<TestOutboxContext>(true);
+        services.AddOutboxAdmin<TestOutboxContext>();
+
+        using var provider = services.BuildServiceProvider();
+        using var scope = provider.CreateScope();
+
+        Check.That(scope.ServiceProvider.GetRequiredService<IOutboxAdmin>()).IsInstanceOf<OutboxAdmin<TestOutboxContext>>();
+        Check.That(services.Where(d => d.ServiceType == typeof(IHostedService))).IsEmpty();
+    }
+
+    [TestMethod]
+    public void AddOutbox_ResoutToujoursIOutboxAdmin()
+    {
+        var services = new ServiceCollection();
+        services.AddLogging();
+        services.AddDbContextInMemory<TestOutboxContext>(true);
+        services.AddOutbox<TestOutboxContext>();
+
+        using var provider = services.BuildServiceProvider();
+        using var scope = provider.CreateScope();
+
+        Check.That(scope.ServiceProvider.GetRequiredService<IOutboxAdmin>()).IsInstanceOf<OutboxAdmin<TestOutboxContext>>();
+        Check.That(services.Count(d => d.ServiceType == typeof(IOutboxAdmin))).IsEqualTo(1);
+        Check.That(services.Where(d => d.ServiceType == typeof(IHostedService))).HasSize(1);
     }
 
     [TestMethod]

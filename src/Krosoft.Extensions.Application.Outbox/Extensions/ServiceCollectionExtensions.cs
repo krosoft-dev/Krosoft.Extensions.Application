@@ -28,14 +28,26 @@ public static class ServiceCollectionExtensions
         configure?.Invoke(options);
         Validate(options);
 
+        services.AddOutboxAdmin<TContext>();
         services.AddSingleton(options);
-        services.TryAddSingleton(TimeProvider.System);
         services.TryAddSingleton<IOutboxFailureClassifier, OutboxFailureClassifier>();
         services.TryAddSingleton<OutboxTypeRegistry>();
         services.TryAddScoped<IOutboxWriter, OutboxWriter<TContext>>();
-        services.TryAddScoped<IOutboxAdmin, OutboxAdmin<TContext>>();
         services.TryAddSingleton<OutboxProcessor<TContext>>();
         services.AddHostedService<OutboxDrainerHostedService<TContext>>();
+
+        return services;
+    }
+
+    /// <summary>
+    /// Enregistre uniquement <see cref="IOutboxAdmin" /> sur l'outbox stockée dans <typeparamref name="TContext" />, sans drainer ni options.
+    /// Destinée aux processus qui administrent l'outbox (supervision, rejeu) sans la drainer, par exemple une API qui n'a pas les handlers.
+    /// </summary>
+    public static IServiceCollection AddOutboxAdmin<TContext>(this IServiceCollection services)
+        where TContext : DbContext
+    {
+        services.TryAddSingleton(TimeProvider.System);
+        services.TryAddScoped<IOutboxAdmin, OutboxAdmin<TContext>>();
 
         return services;
     }

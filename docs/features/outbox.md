@@ -81,6 +81,7 @@ Logs : `Warning` sur un échec passager, `Error` sur un passage en `PermanentFai
 ## Rejeu et purge
 
 - `IOutboxAdmin.RequeueAsync(id)` remet un message `PermanentFailure` en `Pending` (`attempt_count` à 0, nouvelle tentative immédiate).
+- Un processus qui administre l'outbox sans la drainer (API de supervision sans les handlers) appelle `services.AddOutboxAdmin<TContext>()` au lieu de `AddOutbox` : seul `IOutboxAdmin` est enregistré, sans drainer. `AddOutbox` sur un processus sans handlers passerait tous les messages en `PermanentFailure`.
 - Les messages `Sent` plus anciens que `SentRetention` sont supprimés toutes les `PurgeInterval`. Les `PermanentFailure` ne sont jamais purgés.
 
 ## Options
