@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 	<ItemGroup>
-		<PackageReference Include="Krosoft.Extensions.Testing" Version="2026.12.9.14838" />
+		<PackageReference Include="Krosoft.Extensions.Testing" Version="2026.12.11.14976" />
 	</ItemGroup>
 	<ItemGroup>
 		<ProjectReference Include="..\..\src\Krosoft.Extensions.Application.Cache.Distributed.Redis\Krosoft.Extensions.Application.Cache.Distributed.Redis.csproj" />
