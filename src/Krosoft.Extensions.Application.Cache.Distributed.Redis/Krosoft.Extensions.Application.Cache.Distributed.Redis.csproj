@@ -13,8 +13,8 @@
 	</ItemGroup>
 	<ItemGroup>
 		<PackageReference Include="MediatR" Version="12.5.0" />
-		<PackageReference Include="Krosoft.Extensions.Cache.Distributed.Redis" Version="2026.12.9.14845" />
-		<PackageReference Include="Krosoft.Extensions.Cqrs" Version="2026.12.9.14830" />
+		<PackageReference Include="Krosoft.Extensions.Cache.Distributed.Redis" Version="2026.12.11.14910" />
+		<PackageReference Include="Krosoft.Extensions.Cqrs" Version="2026.12.10.14889" />
 	</ItemGroup>
 	<ItemGroup>
 		<PackageReference Include="Krosoft.Extensions.Hosting" Version="2026.11.28.14318" />
