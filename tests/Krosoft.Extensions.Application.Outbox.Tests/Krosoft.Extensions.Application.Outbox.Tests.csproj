@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 	<ItemGroup>
 		<PackageReference Include="Krosoft.Extensions.Data.EntityFramework.InMemory" Version="2026.12.9.14810" />
-		<PackageReference Include="Krosoft.Extensions.Testing" Version="2026.12.11.14976" />
+		<PackageReference Include="Krosoft.Extensions.Testing" Version="2026.12.11.15031" />
 		<PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" Version="10.11.1" />
 	</ItemGroup>
 	<ItemGroup>
