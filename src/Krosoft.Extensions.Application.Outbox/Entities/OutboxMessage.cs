@@ -23,6 +23,12 @@ public class OutboxMessage
     public string Payload { get; set; } = string.Empty;
 
     /// <summary>
+    /// Clé d'ordonnancement : les messages de même clé sont traités un par un, dans l'ordre <c>(CreatedAt, Id)</c>.
+    /// <c>null</c> : aucun ordre garanti.
+    /// </summary>
+    public string? OrderingKey { get; set; }
+
+    /// <summary>
     /// État du message.
     /// </summary>
     public OutboxMessageState State { get; set; }

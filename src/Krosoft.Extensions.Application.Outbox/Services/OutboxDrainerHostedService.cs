@@ -34,7 +34,7 @@ internal sealed class OutboxDrainerHostedService<TContext>(OutboxProcessor<TCont
             do
             {
                 leased = await processor.DrainAsync(cancellationToken);
-            } while (leased >= options.BatchSize && !cancellationToken.IsCancellationRequested);
+            } while (leased > 0 && !cancellationToken.IsCancellationRequested);
 
             var now = timeProvider.GetUtcNow();
             if (now >= _nextPurgeAt)

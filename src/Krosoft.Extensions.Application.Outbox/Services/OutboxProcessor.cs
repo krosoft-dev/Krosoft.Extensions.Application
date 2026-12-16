@@ -82,15 +82,20 @@ internal sealed class OutboxProcessor<TContext>(IServiceScopeFactory serviceScop
             ? await context.Database.BeginTransactionAsync(cancellationToken)
             : null;
 
-        var messages = await context.Set<OutboxMessage>()
-                                    .AsTracking()
-                                    .Where(m => m.State == OutboxMessageState.Pending
-                                                && m.NextAttemptAt <= now
-                                                && (m.LockedUntil == null || m.LockedUntil <= now))
-                                    .OrderBy(m => m.NextAttemptAt)
-                                    .Take(options.BatchSize)
-                                    .ForUpdateSkipLocked()
-                                    .ToListAsync(cancellationToken);
+        var all = context.Set<OutboxMessage>();
+        var messages = await all.AsTracking()
+                                .Where(m => m.State == OutboxMessageState.Pending
+                                            && m.NextAttemptAt <= now
+                                            && (m.LockedUntil == null || m.LockedUntil <= now)
+                                            && (m.OrderingKey == null
+                                                || !all.Any(p => p.OrderingKey == m.OrderingKey
+                                                                 && p.State != OutboxMessageState.Sent
+                                                                 && (p.CreatedAt < m.CreatedAt
+                                                                     || (p.CreatedAt == m.CreatedAt && p.Id.CompareTo(m.Id) < 0)))))
+                                .OrderBy(m => m.NextAttemptAt)
+                                .Take(options.BatchSize)
+                                .ForUpdateSkipLocked()
+                                .ToListAsync(cancellationToken);
 
         foreach (var message in messages)
         {
@@ -109,7 +114,10 @@ internal sealed class OutboxProcessor<TContext>(IServiceScopeFactory serviceScop
 
     internal async Task ProcessAsync(OutboxMessage message, CancellationToken cancellationToken)
     {
-        var context = new OutboxMessageContext(message.Id, message.Type, message.AttemptCount + 1, message.CreatedAt);
+        var context = new OutboxMessageContext(message.Id, message.Type, message.AttemptCount + 1, message.CreatedAt)
+        {
+            OrderingKey = message.OrderingKey
+        };
 
         var dispatcher = registry.Find(message.Type);
         if (dispatcher is null)

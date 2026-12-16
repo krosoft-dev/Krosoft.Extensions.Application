@@ -12,6 +12,7 @@ public sealed class OutboxMessageConfiguration(string? payloadColumnType) : IEnt
 {
     internal const int LastErrorMaxLength = 4000;
     internal const int LockedByMaxLength = 200;
+    internal const int OrderingKeyMaxLength = 200;
     internal const int StateMaxLength = 32;
     internal const int TypeMaxLength = 200;
 
@@ -30,6 +31,7 @@ public sealed class OutboxMessageConfiguration(string? payloadColumnType) : IEnt
             payload.HasColumnType(payloadColumnType);
         }
 
+        builder.Property(m => m.OrderingKey).HasColumnName("ordering_key").HasMaxLength(OrderingKeyMaxLength);
         builder.Property(m => m.State).HasColumnName("state").HasConversion<string>().HasMaxLength(StateMaxLength).IsRequired();
         builder.Property(m => m.AttemptCount).HasColumnName("attempt_count").IsRequired();
         builder.Property(m => m.NextAttemptAt).HasColumnName("next_attempt_at").IsRequired();
@@ -42,5 +44,7 @@ public sealed class OutboxMessageConfiguration(string? payloadColumnType) : IEnt
         builder.HasIndex(m => new { m.State, m.NextAttemptAt }).HasDatabaseName("ix_outbox_messages_state_next_attempt_at");
         builder.HasIndex(m => new { m.State, m.SentAt }).HasDatabaseName("ix_outbox_messages_state_sent_at");
         builder.HasIndex(m => new { m.State, m.CreatedAt }).HasDatabaseName("ix_outbox_messages_state_created_at");
+        builder.HasIndex(m => new { m.OrderingKey, m.CreatedAt, m.Id })
+               .HasDatabaseName("ix_outbox_messages_ordering_key_created_at_id");
     }
 }

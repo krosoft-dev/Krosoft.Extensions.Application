@@ -10,4 +10,10 @@ namespace Krosoft.Extensions.Application.Outbox.Models;
 public sealed record OutboxMessageContext(Guid Id,
                                           string Type,
                                           int Attempt,
-                                          DateTimeOffset CreatedAt);
+                                          DateTimeOffset CreatedAt)
+{
+    /// <summary>
+    /// Clé d'ordonnancement du message, <c>null</c> s'il n'en a pas.
+    /// </summary>
+    public string? OrderingKey { get; init; }
+}

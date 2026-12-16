@@ -59,4 +59,49 @@ public class OutboxAdminTests : OutboxBaseTest
     {
         Check.That(await RequeueAsync(Guid.NewGuid())).IsFalse();
     }
+
+    [TestMethod]
+    public async Task DeleteAsync_MessageEnEchecDefinitif_LeSupprime()
+    {
+        var message = CreateMessage(OutboxMessageState.PermanentFailure);
+        var autre = CreateMessage(OutboxMessageState.PermanentFailure);
+        await AddMessagesAsync(message, autre);
+
+        Check.That(await WithAdminAsync(admin => admin.DeleteAsync(message.Id, CancellationToken.None))).IsTrue();
+
+        Check.That((await GetMessagesAsync()).Select(m => m.Id)).ContainsExactly(autre.Id);
+    }
+
+    [TestMethod]
+    public async Task DeleteAsync_MessageEnAttente_NeLeSupprimePas()
+    {
+        var message = CreateMessage(OutboxMessageState.Pending);
+        await AddMessagesAsync(message);
+
+        Check.That(await WithAdminAsync(admin => admin.DeleteAsync(message.Id, CancellationToken.None))).IsFalse();
+        Check.That(await GetMessagesAsync()).HasSize(1);
+    }
+
+    [TestMethod]
+    public async Task CountBlockedAsync_MessagesDerriereUneTeteEnEchecDefinitif_LesCompte()
+    {
+        var tete = CreateMessage(OutboxMessageState.PermanentFailure, "document-1", 0);
+        var bloque1 = CreateMessage(OutboxMessageState.Pending, "document-1", 1);
+        var bloque2 = CreateMessage(OutboxMessageState.Pending, "document-1", 2);
+        var autreCle = CreateMessage(OutboxMessageState.Pending, "document-2", 1);
+        var anterieur = CreateMessage(OutboxMessageState.Pending, "document-3", 0);
+        var echecSuivant = CreateMessage(OutboxMessageState.PermanentFailure, "document-3", 1);
+        var sansCle = CreateMessage(OutboxMessageState.Pending, null, 3);
+        await AddMessagesAsync(tete, bloque1, bloque2, autreCle, anterieur, echecSuivant, sansCle);
+
+        Check.That(await WithAdminAsync(admin => admin.CountBlockedAsync(CancellationToken.None))).IsEqualTo(2);
+    }
+
+    private OutboxMessage CreateMessage(OutboxMessageState state, string? orderingKey, int minutes)
+    {
+        var message = CreateMessage(state);
+        message.OrderingKey = orderingKey;
+        message.CreatedAt = Clock.GetUtcNow().AddMinutes(minutes);
+        return message;
+    }
 }

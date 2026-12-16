@@ -1,24 +1,13 @@
 using Krosoft.Extensions.Application.Outbox.Entities;
-using Krosoft.Extensions.Application.Outbox.Interfaces;
 using Krosoft.Extensions.Application.Outbox.Models;
-using Krosoft.Extensions.Application.Outbox.Services;
 using Krosoft.Extensions.Application.Outbox.Tests.Core;
 using Krosoft.Extensions.Core.Models.Exceptions;
-using Microsoft.Extensions.DependencyInjection;
 
 namespace Krosoft.Extensions.Application.Outbox.Tests.Services;
 
 [TestClass]
 public class OutboxProcessorTests : OutboxBaseTest
 {
-    private OutboxProcessor<TestOutboxContext> Processor => ServiceProvider.GetRequiredService<OutboxProcessor<TestOutboxContext>>();
-
-    private async Task<Guid> EnqueueAsync<TMessage>(TMessage message) where TMessage : notnull
-    {
-        await using var scope = ServiceProvider.CreateAsyncScope();
-        return await scope.ServiceProvider.GetRequiredService<IOutboxWriter>().EnqueueIsolatedAsync(message, CancellationToken.None);
-    }
-
     [TestMethod]
     public async Task DrainAsync_HandlerEnSucces_PasseLeMessageEnvoye()
     {
