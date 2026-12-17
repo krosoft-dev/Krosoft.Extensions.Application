@@ -13,6 +13,6 @@
 	</ItemGroup>
 	<ItemGroup>
 		<PackageReference Include="Krosoft.Extensions.Core" Version="2026.12.16.15155" />
-		<PackageReference Include="Krosoft.Extensions.Data.EntityFramework" Version="2026.12.9.14810" />
+		<PackageReference Include="Krosoft.Extensions.Data.EntityFramework" Version="2026.12.17.15220" />
 	</ItemGroup>
 </Project>
