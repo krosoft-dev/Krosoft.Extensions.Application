@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
 	<ItemGroup>
 		<PackageReference Include="Krosoft.Extensions.Data.EntityFramework.InMemory" Version="2026.12.17.15220" />
-		<PackageReference Include="Krosoft.Extensions.Testing" Version="2026.12.18.15260" />
+		<PackageReference Include="Krosoft.Extensions.Testing" Version="2026.12.19.15317" />
 		<PackageReference Include="Microsoft.Extensions.TimeProvider.Testing" Version="10.11.1" />
 	</ItemGroup>
 	<ItemGroup Condition="'$(TargetFramework)' == 'net10.0'">
